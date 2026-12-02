@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+.swiftpm/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+prototype-*.html
+.agent/
+.agents/
+.gemini/
