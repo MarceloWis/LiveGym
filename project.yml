@@ -1,0 +1,42 @@
+name: LiveGym
+options:
+  bundleIdPrefix: com.marcelowis
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  xcodeVersion: "16.0"
+
+packages:
+  LiveGymCore:
+    path: Packages/LiveGymCore
+
+targets:
+  LiveGym:
+    type: application
+    platform: iOS
+    sources:
+      - path: LiveGym/iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marcelowis.LiveGym
+        INFOPLIST_FILE: LiveGym/iOS/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LiveGym/iOS/LiveGym.entitlements
+        SWIFT_VERSION: "6.0"
+    dependencies:
+      - package: LiveGymCore
+      - target: LiveGymWatch
+        embed: true
+
+  LiveGymWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: LiveGym/Watch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marcelowis.LiveGym.watchkitapp
+        INFOPLIST_FILE: LiveGym/Watch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LiveGym/Watch/LiveGymWatch.entitlements
+        SWIFT_VERSION: "6.0"
+    dependencies:
+      - package: LiveGymCore

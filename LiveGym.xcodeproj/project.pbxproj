@@ -1,0 +1,481 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2B3E82D14266E2EE96FDC2A5 /* LiveGymCore in Frameworks */ = {isa = PBXBuildFile; productRef = 30687FC250110F1B9CD3AE8D /* LiveGymCore */; };
+		4A196AAFED37E95F1E29AA2B /* WorkoutSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8C0BF16AE47FF5BE274A61 /* WorkoutSessionManager.swift */; };
+		55D64B6C1A179A07A9421D96 /* LiveGymCore in Frameworks */ = {isa = PBXBuildFile; productRef = 39F22A267E125527BA8853A2 /* LiveGymCore */; };
+		92794987651B55D0164E16E5 /* WatchHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5DECF6E717FB5E981C10D36 /* WatchHomeView.swift */; };
+		99630FB98473DD9050E6C921 /* PlansListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF23976F1A2B12217744303 /* PlansListView.swift */; };
+		AAA9B3251684129EF04F92E2 /* ActiveSessionWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954FFB78E1DC00760CDBE5F9 /* ActiveSessionWatchView.swift */; };
+		BBCE720F629F7A2452F32EAA /* LiveGymWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB3AFA777205FB0236A4086 /* LiveGymWatchApp.swift */; };
+		E35E344F7A655627B9186409 /* LiveGymApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3830B31F89F25A85194C125A /* LiveGymApp.swift */; };
+		ED00736B431B18169F483395 /* LiveGymWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = FD768EB408C7945D042DDD8B /* LiveGymWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FB3B91BD49F0F4C028028BF6 /* ProgressDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23BE9C657602231C98FCFAE4 /* ProgressDashboardView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		26220B63E46F180B4B0C4610 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2019146CB1F5146C65961169 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 815F14BC8AE0940FF3CB8E90;
+			remoteInfo = LiveGymWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6274E614F5D2AA5BFBA82304 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				ED00736B431B18169F483395 /* LiveGymWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0EB3AFA777205FB0236A4086 /* LiveGymWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveGymWatchApp.swift; sourceTree = "<group>"; };
+		140A59DE5DC1032651542DFC /* LiveGym.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiveGym.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E8C0BF16AE47FF5BE274A61 /* WorkoutSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSessionManager.swift; sourceTree = "<group>"; };
+		23BE9C657602231C98FCFAE4 /* ProgressDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDashboardView.swift; sourceTree = "<group>"; };
+		3830B31F89F25A85194C125A /* LiveGymApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveGymApp.swift; sourceTree = "<group>"; };
+		5E3C630FB4E71725C7A7AF6D /* LiveGymWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveGymWatch.entitlements; sourceTree = "<group>"; };
+		710D46E7C7B130E848A0229F /* LiveGymCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LiveGymCore; path = Packages/LiveGymCore; sourceTree = SOURCE_ROOT; };
+		776878903FCB69948D22C45F /* LiveGym.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveGym.entitlements; sourceTree = "<group>"; };
+		954FFB78E1DC00760CDBE5F9 /* ActiveSessionWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionWatchView.swift; sourceTree = "<group>"; };
+		ACF23976F1A2B12217744303 /* PlansListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansListView.swift; sourceTree = "<group>"; };
+		B5DECF6E717FB5E981C10D36 /* WatchHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHomeView.swift; sourceTree = "<group>"; };
+		CBA405DD2AE8294F1732137E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FB51D4BBD337696E23263EFB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FD768EB408C7945D042DDD8B /* LiveGymWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveGymWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6C7BFD71C68B569FA6353A12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55D64B6C1A179A07A9421D96 /* LiveGymCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2A788AF575151A9F6C4E0EA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B3E82D14266E2EE96FDC2A5 /* LiveGymCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0BFF89D945E0718C078C33E1 = {
+			isa = PBXGroup;
+			children = (
+				D70983EF00ADEBB56ABD6EF5 /* iOS */,
+				D5F9EA4D500CE0EDF165F976 /* Packages */,
+				85276A6AA38B8838502483C9 /* Watch */,
+				5018D2A8B84BF17B7379B9D5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5018D2A8B84BF17B7379B9D5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				140A59DE5DC1032651542DFC /* LiveGym.app */,
+				FD768EB408C7945D042DDD8B /* LiveGymWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85276A6AA38B8838502483C9 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				954FFB78E1DC00760CDBE5F9 /* ActiveSessionWatchView.swift */,
+				CBA405DD2AE8294F1732137E /* Info.plist */,
+				5E3C630FB4E71725C7A7AF6D /* LiveGymWatch.entitlements */,
+				0EB3AFA777205FB0236A4086 /* LiveGymWatchApp.swift */,
+				B5DECF6E717FB5E981C10D36 /* WatchHomeView.swift */,
+				1E8C0BF16AE47FF5BE274A61 /* WorkoutSessionManager.swift */,
+			);
+			name = Watch;
+			path = LiveGym/Watch;
+			sourceTree = "<group>";
+		};
+		D5F9EA4D500CE0EDF165F976 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				710D46E7C7B130E848A0229F /* LiveGymCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		D70983EF00ADEBB56ABD6EF5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				FB51D4BBD337696E23263EFB /* Info.plist */,
+				776878903FCB69948D22C45F /* LiveGym.entitlements */,
+				3830B31F89F25A85194C125A /* LiveGymApp.swift */,
+				ACF23976F1A2B12217744303 /* PlansListView.swift */,
+				23BE9C657602231C98FCFAE4 /* ProgressDashboardView.swift */,
+			);
+			name = iOS;
+			path = LiveGym/iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		815F14BC8AE0940FF3CB8E90 /* LiveGymWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 377510FB6BA0AE5D78A2143E /* Build configuration list for PBXNativeTarget "LiveGymWatch" */;
+			buildPhases = (
+				15CD040FB08B5F531B29DE97 /* Sources */,
+				E2A788AF575151A9F6C4E0EA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiveGymWatch;
+			packageProductDependencies = (
+				30687FC250110F1B9CD3AE8D /* LiveGymCore */,
+			);
+			productName = LiveGymWatch;
+			productReference = FD768EB408C7945D042DDD8B /* LiveGymWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A02BF63025B08E5A1A7C5469 /* LiveGym */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ADDF263298ECBB61E3687D05 /* Build configuration list for PBXNativeTarget "LiveGym" */;
+			buildPhases = (
+				9B7D9BBC7EB21AB8BFA8A7F1 /* Sources */,
+				6C7BFD71C68B569FA6353A12 /* Frameworks */,
+				6274E614F5D2AA5BFBA82304 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				01248A3B0E39339556AED08D /* PBXTargetDependency */,
+			);
+			name = LiveGym;
+			packageProductDependencies = (
+				39F22A267E125527BA8853A2 /* LiveGymCore */,
+			);
+			productName = LiveGym;
+			productReference = 140A59DE5DC1032651542DFC /* LiveGym.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2019146CB1F5146C65961169 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = F334A6F30BFDB95EBA9F9305 /* Build configuration list for PBXProject "LiveGym" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0BFF89D945E0718C078C33E1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1FD73D29C7444786A03236E0 /* XCLocalSwiftPackageReference "Packages/LiveGymCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5018D2A8B84BF17B7379B9D5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A02BF63025B08E5A1A7C5469 /* LiveGym */,
+				815F14BC8AE0940FF3CB8E90 /* LiveGymWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		15CD040FB08B5F531B29DE97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAA9B3251684129EF04F92E2 /* ActiveSessionWatchView.swift in Sources */,
+				BBCE720F629F7A2452F32EAA /* LiveGymWatchApp.swift in Sources */,
+				92794987651B55D0164E16E5 /* WatchHomeView.swift in Sources */,
+				4A196AAFED37E95F1E29AA2B /* WorkoutSessionManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B7D9BBC7EB21AB8BFA8A7F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E35E344F7A655627B9186409 /* LiveGymApp.swift in Sources */,
+				99630FB98473DD9050E6C921 /* PlansListView.swift in Sources */,
+				FB3B91BD49F0F4C028028BF6 /* ProgressDashboardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		01248A3B0E39339556AED08D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 815F14BC8AE0940FF3CB8E90 /* LiveGymWatch */;
+			targetProxy = 26220B63E46F180B4B0C4610 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		53D39D0DFA2A802A580B460D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LiveGym/Watch/LiveGymWatch.entitlements;
+				INFOPLIST_FILE = LiveGym/Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marcelowis.LiveGym.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		9D77252F7D957703314527CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		9EB4CE04CC323F2A433A0EA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LiveGym/iOS/LiveGym.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = LiveGym/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.marcelowis.LiveGym;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CCACCF522F139F6F90A57C19 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		D48B5BA021FBCD632DC559DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LiveGym/iOS/LiveGym.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = LiveGym/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.marcelowis.LiveGym;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1681FD45AFC52ADADD15C6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LiveGym/Watch/LiveGymWatch.entitlements;
+				INFOPLIST_FILE = LiveGym/Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marcelowis.LiveGym.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		377510FB6BA0AE5D78A2143E /* Build configuration list for PBXNativeTarget "LiveGymWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				53D39D0DFA2A802A580B460D /* Debug */,
+				F1681FD45AFC52ADADD15C6A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADDF263298ECBB61E3687D05 /* Build configuration list for PBXNativeTarget "LiveGym" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D48B5BA021FBCD632DC559DB /* Debug */,
+				9EB4CE04CC323F2A433A0EA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F334A6F30BFDB95EBA9F9305 /* Build configuration list for PBXProject "LiveGym" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D77252F7D957703314527CB /* Debug */,
+				CCACCF522F139F6F90A57C19 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1FD73D29C7444786A03236E0 /* XCLocalSwiftPackageReference "Packages/LiveGymCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LiveGymCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		30687FC250110F1B9CD3AE8D /* LiveGymCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiveGymCore;
+		};
+		39F22A267E125527BA8853A2 /* LiveGymCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiveGymCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2019146CB1F5146C65961169 /* Project object */;
+}
