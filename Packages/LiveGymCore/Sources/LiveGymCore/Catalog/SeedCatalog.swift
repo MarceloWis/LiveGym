@@ -70,16 +70,22 @@ public enum SeedCatalog {
     @MainActor
     public static func seedIfNeeded(in context: ModelContext) throws {
         let existentes = try context.fetch(FetchDescriptor<Exercicio>())
-        let idsExistentes = Set(existentes.map(\.id))
+        let mapaExistentes = Dictionary(uniqueKeysWithValues: existentes.map { ($0.id, $0) })
 
-        for item in exerciciosIniciais where !idsExistentes.contains(item.id) {
-            let exercicio = Exercicio(
-                id: item.id,
-                nome: item.nome,
-                grupoMuscular: item.grupoMuscular,
-                customizado: false
-            )
-            context.insert(exercicio)
+        for item in exerciciosIniciais {
+            if let existente = mapaExistentes[item.id] {
+                if !existente.customizado {
+                    existente.suportaDeteccaoRepeticoes = Exercicio.padraoDeteccao(para: item.grupoMuscular)
+                }
+            } else {
+                let exercicio = Exercicio(
+                    id: item.id,
+                    nome: item.nome,
+                    grupoMuscular: item.grupoMuscular,
+                    customizado: false
+                )
+                context.insert(exercicio)
+            }
         }
         try context.save()
     }

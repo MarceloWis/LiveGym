@@ -46,10 +46,10 @@ public struct RepetitionDetectorConfig: Sendable, Equatable {
     public let alphaFiltro: Double
 
     public init(
-        limiarInicioG: Double = 0.28,
-        limiarRetornoG: Double = 0.12,
-        cooldownMinimoSegundos: TimeInterval = 0.75,
-        alphaFiltro: Double = 0.25
+        limiarInicioG: Double = 0.16,
+        limiarRetornoG: Double = 0.07,
+        cooldownMinimoSegundos: TimeInterval = 0.65,
+        alphaFiltro: Double = 0.35
     ) {
         self.limiarInicioG = limiarInicioG
         self.limiarRetornoG = limiarRetornoG

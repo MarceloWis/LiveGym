@@ -220,7 +220,7 @@ struct ActiveSessionWatchView: View {
                         .font(.caption2)
                         .foregroundStyle(.secondary)
 
-                    if atual.suportaDeteccao && !isLuminanceReduced {
+                    if !isLuminanceReduced {
                         Button {
                             if motionService.ativo {
                                 motionService.pausar()
@@ -233,7 +233,7 @@ struct ActiveSessionWatchView: View {
                                 .foregroundStyle(motionService.ativo ? .green : .secondary)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(motionService.ativo ? "Pausar detecção automática" : "Retomar detecção automática")
+                        .accessibilityLabel(motionService.ativo ? "Pausar detecção automática" : "Ativar detecção automática")
                     }
                 }
 
