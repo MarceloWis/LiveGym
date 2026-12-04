@@ -43,3 +43,7 @@ _Avoid_: 1RM, marca máxima, recorde
 **Meta Semanal**:
 A quantidade alvo de **Sessões** por semana configurada para acompanhar a consistência ao longo das semanas.
 _Avoid_: Streak obrigatório, meta diária
+
+**Detecção de Repetições**:
+Contagem automática de repetições em tempo real no Apple Watch a partir dos sensores de movimento do punho durante uma **Série** ativa de um **Exercício** compatível.
+_Avoid_: Contador automático, sensor de treino

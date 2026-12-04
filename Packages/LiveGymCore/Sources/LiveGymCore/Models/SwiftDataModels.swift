@@ -71,6 +71,7 @@ public final class Exercicio {
     public var nome: String = ""
     public var grupoMuscularRaw: String = GrupoMuscular.outro.rawValue
     public var customizado: Bool = false
+    public var suportaDeteccaoRepeticoes: Bool = false
 
     public var grupoMuscular: GrupoMuscular {
         get { GrupoMuscular(rawValue: grupoMuscularRaw) ?? .outro }
@@ -81,12 +82,23 @@ public final class Exercicio {
         id: UUID = UUID(),
         nome: String,
         grupoMuscular: GrupoMuscular,
-        customizado: Bool = false
+        customizado: Bool = false,
+        suportaDeteccaoRepeticoes: Bool? = nil
     ) {
         self.id = id
         self.nome = nome
         self.grupoMuscularRaw = grupoMuscular.rawValue
         self.customizado = customizado
+        self.suportaDeteccaoRepeticoes = suportaDeteccaoRepeticoes ?? Self.padraoDeteccao(para: grupoMuscular)
+    }
+
+    public static func padraoDeteccao(para grupo: GrupoMuscular) -> Bool {
+        switch grupo {
+        case .peito, .costas, .ombros, .biceps, .triceps:
+            return true
+        case .pernas, .abdomen, .outro:
+            return false
+        }
     }
 }
 
@@ -178,6 +190,7 @@ public final class Serie {
     public var exercicioNomeSnapshot: String = ""
     public var cargaKg: Double?
     public var repeticoes: Int = 10
+    public var repeticoesDetectadas: Int?
     public var tipoRaw: String = TipoSerie.valida.rawValue
     public var registradaEm: Date = Date()
 
@@ -194,6 +207,7 @@ public final class Serie {
         exercicioNomeSnapshot: String,
         cargaKg: Double?,
         repeticoes: Int,
+        repeticoesDetectadas: Int? = nil,
         tipo: TipoSerie = .valida,
         registradaEm: Date = Date(),
         sessao: Sessao? = nil
@@ -203,6 +217,7 @@ public final class Serie {
         self.exercicioNomeSnapshot = exercicioNomeSnapshot
         self.cargaKg = cargaKg
         self.repeticoes = repeticoes
+        self.repeticoesDetectadas = repeticoesDetectadas
         self.tipoRaw = tipo.rawValue
         self.registradaEm = registradaEm
         self.sessao = sessao

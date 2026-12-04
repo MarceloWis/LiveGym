@@ -6,6 +6,7 @@ public struct SerieSnapshot: Equatable, Sendable, Codable {
     public let exercicioNome: String
     public let cargaKg: Double?
     public let repeticoes: Int
+    public let repeticoesDetectadas: Int?
     public let tipo: TipoSerie
     public let registradaEm: Date
 
@@ -15,6 +16,7 @@ public struct SerieSnapshot: Equatable, Sendable, Codable {
         exercicioNome: String,
         cargaKg: Double?,
         repeticoes: Int,
+        repeticoesDetectadas: Int? = nil,
         tipo: TipoSerie = .valida,
         registradaEm: Date = Date()
     ) {
@@ -23,6 +25,7 @@ public struct SerieSnapshot: Equatable, Sendable, Codable {
         self.exercicioNome = exercicioNome
         self.cargaKg = cargaKg
         self.repeticoes = repeticoes
+        self.repeticoesDetectadas = repeticoesDetectadas
         self.tipo = tipo
         self.registradaEm = registradaEm
     }
