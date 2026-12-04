@@ -16,6 +16,7 @@
 		BBCE720F629F7A2452F32EAA /* LiveGymWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB3AFA777205FB0236A4086 /* LiveGymWatchApp.swift */; };
 		E35E344F7A655627B9186409 /* LiveGymApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3830B31F89F25A85194C125A /* LiveGymApp.swift */; };
 		ED00736B431B18169F483395 /* LiveGymWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = FD768EB408C7945D042DDD8B /* LiveGymWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		ED556C3996305880F19E7625 /* MotionRepetitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2748C886700BEA343A141F4 /* MotionRepetitionService.swift */; };
 		FB3B91BD49F0F4C028028BF6 /* ProgressDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23BE9C657602231C98FCFAE4 /* ProgressDashboardView.swift */; };
 /* End PBXBuildFile section */
 
@@ -56,6 +57,7 @@
 		ACF23976F1A2B12217744303 /* PlansListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansListView.swift; sourceTree = "<group>"; };
 		B5DECF6E717FB5E981C10D36 /* WatchHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHomeView.swift; sourceTree = "<group>"; };
 		CBA405DD2AE8294F1732137E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D2748C886700BEA343A141F4 /* MotionRepetitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionRepetitionService.swift; sourceTree = "<group>"; };
 		FB51D4BBD337696E23263EFB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FD768EB408C7945D042DDD8B /* LiveGymWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveGymWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -106,6 +108,7 @@
 				CBA405DD2AE8294F1732137E /* Info.plist */,
 				5E3C630FB4E71725C7A7AF6D /* LiveGymWatch.entitlements */,
 				0EB3AFA777205FB0236A4086 /* LiveGymWatchApp.swift */,
+				D2748C886700BEA343A141F4 /* MotionRepetitionService.swift */,
 				B5DECF6E717FB5E981C10D36 /* WatchHomeView.swift */,
 				1E8C0BF16AE47FF5BE274A61 /* WorkoutSessionManager.swift */,
 			);
@@ -218,6 +221,7 @@
 			files = (
 				AAA9B3251684129EF04F92E2 /* ActiveSessionWatchView.swift in Sources */,
 				BBCE720F629F7A2452F32EAA /* LiveGymWatchApp.swift in Sources */,
+				ED556C3996305880F19E7625 /* MotionRepetitionService.swift in Sources */,
 				92794987651B55D0164E16E5 /* WatchHomeView.swift in Sources */,
 				4A196AAFED37E95F1E29AA2B /* WorkoutSessionManager.swift in Sources */,
 			);

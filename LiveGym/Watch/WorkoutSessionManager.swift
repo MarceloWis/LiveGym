@@ -159,7 +159,7 @@ final class WorkoutSessionManager: NSObject {
     }
 
     enum HapticoTipo {
-        case start, stop, success, notification
+        case start, stop, success, notification, click
     }
 
     func tocarHaptico(_ tipo: HapticoTipo) {
@@ -170,6 +170,7 @@ final class WorkoutSessionManager: NSObject {
         case .stop: device.play(.stop)
         case .success: device.play(.success)
         case .notification: device.play(.notification)
+        case .click: device.play(.click)
         }
         #endif
     }

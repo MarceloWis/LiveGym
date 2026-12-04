@@ -22,10 +22,12 @@ struct ActiveSessionWatchView: View {
         let faixaReps: String
         let repsMin: Int
         let descansoSegundos: Int
+        let suportaDeteccao: Bool
     }
 
     enum FocoCoroa { case carga, reps }
 
+    @State private var motionService = MotionRepetitionService()
     @State private var itens: [ItemExercicio] = []
     @State private var indiceAtual: Int = 0
     @State private var cargaDraft: Double = 20
@@ -62,6 +64,16 @@ struct ActiveSessionWatchView: View {
                 workoutManager.onDescansoConcluido = {
                     avancarSeConcluiuExercicio()
                 }
+                motionService.onRepeticaoDetectada = { novaContagem in
+                    repsDraft = novaContagem
+                    if focoCoroa == .reps {
+                        coroaValor = Double(novaContagem)
+                    }
+                    workoutManager.tocarHaptico(.click)
+                }
+            }
+            .onDisappear {
+                motionService.pararEResetar()
             }
             .sheet(isPresented: $mostrandoCatalogo) {
                 NavigationStack {
@@ -194,13 +206,36 @@ struct ActiveSessionWatchView: View {
                     if focoCoroa == .carga {
                         cargaDraft = max(0, novo.rounded())
                     } else {
-                        repsDraft = max(1, Int(novo.rounded()))
+                        let novoReps = max(0, Int(novo.rounded()))
+                        if novoReps != repsDraft {
+                            // Pausa detecção automaticamente ao ajustar manualmente na Digital Crown
+                            motionService.pausar()
+                            repsDraft = novoReps
+                        }
                     }
                 }
 
-                Text("Alvo: \(atual.faixaReps) reps")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 6) {
+                    Text("Alvo: \(atual.faixaReps) reps")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+
+                    if atual.suportaDeteccao && !isLuminanceReduced {
+                        Button {
+                            if motionService.ativo {
+                                motionService.pausar()
+                            } else {
+                                motionService.iniciar(resetarContagem: false)
+                            }
+                        } label: {
+                            Image(systemName: motionService.ativo ? "waveform.circle.fill" : "pause.circle")
+                                .font(.caption)
+                                .foregroundStyle(motionService.ativo ? .green : .secondary)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(motionService.ativo ? "Pausar detecção automática" : "Retomar detecção automática")
+                    }
+                }
 
                 Spacer(minLength: 2)
 
@@ -322,14 +357,17 @@ struct ActiveSessionWatchView: View {
     private func carregarItensIniciais() {
         guard itens.isEmpty else { return }
         if let rotina {
+            let mapaCatalogo = Dictionary(uniqueKeysWithValues: catalogo.map { ($0.id, $0) })
             itens = rotina.prescricoesOrdenadas.map { p in
-                ItemExercicio(
+                let suporta = mapaCatalogo[p.exercicioID]?.suportaDeteccaoRepeticoes ?? false
+                return ItemExercicio(
                     id: p.exercicioID,
                     nome: p.exercicioNomeSnapshot,
                     seriesAlvo: p.seriesAlvo,
                     faixaReps: p.faixaRepeticoesTexto,
                     repsMin: p.repeticoesMin,
-                    descansoSegundos: p.descansoSegundos
+                    descansoSegundos: p.descansoSegundos,
+                    suportaDeteccao: suporta
                 )
             }
         }
@@ -363,17 +401,27 @@ struct ActiveSessionWatchView: View {
             sessoesAnteriores: historicoSnapshots
         )
         cargaDraft = sugestao.cargaKg ?? 0
-        repsDraft = sugestao.repeticoes
         tipoDraft = sugestao.tipo
+        if atual.suportaDeteccao {
+            repsDraft = 0
+            motionService.iniciar(resetarContagem: true)
+        } else {
+            motionService.pararEResetar()
+            repsDraft = sugestao.repeticoes
+        }
         coroaValor = (focoCoroa == .carga) ? cargaDraft : Double(repsDraft)
     }
 
     private func confirmarSerie(exercicio: ItemExercicio) {
+        let detectadas: Int? = exercicio.suportaDeteccao ? motionService.repeticoesDetectadas : nil
+        motionService.pararEResetar()
+
         let nova = Serie(
             exercicioID: exercicio.id,
             exercicioNomeSnapshot: exercicio.nome,
             cargaKg: cargaDraft > 0 ? cargaDraft : nil,
-            repeticoes: repsDraft,
+            repeticoes: max(1, repsDraft),
+            repeticoesDetectadas: detectadas,
             tipo: tipoDraft,
             registradaEm: Date(),
             sessao: sessao
@@ -398,7 +446,15 @@ struct ActiveSessionWatchView: View {
     }
 
     private func adicionarExercicioAvulso(_ ex: Exercicio) {
-        let novo = ItemExercicio(id: ex.id, nome: ex.nome, seriesAlvo: 3, faixaReps: "8–12", repsMin: 8, descansoSegundos: 90)
+        let novo = ItemExercicio(
+            id: ex.id,
+            nome: ex.nome,
+            seriesAlvo: 3,
+            faixaReps: "8–12",
+            repsMin: 8,
+            descansoSegundos: 90,
+            suportaDeteccao: ex.suportaDeteccaoRepeticoes
+        )
         itens.append(novo)
         indiceAtual = itens.count - 1
         carregarSugestaoParaAtual()
@@ -406,6 +462,7 @@ struct ActiveSessionWatchView: View {
     }
 
     private func encerrarSessao() {
+        motionService.pararEResetar()
         sessao.encerradaEm = Date()
         try? modelContext.save()
 
