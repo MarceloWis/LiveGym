@@ -20,6 +20,8 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSMotionUsageDescription</key>
+	<string>O LiveGym usa os sensores de movimento do Apple Watch para contar suas repetições automaticamente durante a Série.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>O LiveGym lê frequência cardíaca e calorias durante sua Sessão de musculação.</string>
 	<key>NSHealthUpdateUsageDescription</key>

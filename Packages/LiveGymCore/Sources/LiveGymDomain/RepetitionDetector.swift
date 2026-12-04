@@ -33,6 +33,17 @@ public struct MotionSample: Sendable, Equatable {
          + userAccelerationY * userAccelerationY
          + userAccelerationZ * userAccelerationZ).squareRoot()
     }
+
+    public var rotationMagnitude: Double {
+        (rotationRateX * rotationRateX
+         + rotationRateY * rotationRateY
+         + rotationRateZ * rotationRateZ).squareRoot()
+    }
+
+    /// Combina aceleração linear (G) e velocidade angular (rad/s) para captar tanto empurrar/puxar quanto rotações do antebraço.
+    public var combinedMotionSignal: Double {
+        accelerationMagnitude + (rotationMagnitude * 0.25)
+    }
 }
 
 public struct RepetitionDetectorConfig: Sendable, Equatable {
@@ -85,7 +96,7 @@ public struct DeterministicRepetitionDetector: RepetitionDetector {
 
     /// Processa uma amostra de 50 Hz e retorna `true` exatamente quando uma repetição é concluída.
     public mutating func processar(_ amostra: MotionSample) -> Bool {
-        let mag = amostra.accelerationMagnitude
+        let mag = amostra.combinedMotionSignal
         magnitudeFiltrada = config.alphaFiltro * mag + (1.0 - config.alphaFiltro) * magnitudeFiltrada
 
         switch fase {
