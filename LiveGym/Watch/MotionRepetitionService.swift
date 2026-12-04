@@ -11,6 +11,14 @@ final class MotionRepetitionService {
     var ativo: Bool = false
     var repeticoesDetectadas: Int = 0
 
+    // Telemetria de debug ao vivo
+    var sensorDisponivel: Bool = false
+    var amostrasRecebidas: Int = 0
+    var ultimoAccel: Double = 0
+    var ultimoGyro: Double = 0
+    var ultimoSinal: Double = 0
+    var ultimoErro: String?
+
     private let motionManager = CMMotionManager()
     private let queue: OperationQueue = {
         let q = OperationQueue()
@@ -30,17 +38,27 @@ final class MotionRepetitionService {
         if resetarContagem {
             detector.resetar()
             repeticoesDetectadas = 0
+            amostrasRecebidas = 0
         }
-        guard motionManager.isDeviceMotionAvailable else {
+        sensorDisponivel = motionManager.isDeviceMotionAvailable
+        guard sensorDisponivel else {
             ativo = false
+            ultimoErro = "isDeviceMotionAvailable = false"
             return
         }
         guard !ativo else { return }
 
+        ultimoErro = nil
         motionManager.deviceMotionUpdateInterval = 1.0 / 50.0 // 50 Hz
         ativo = true
 
-        motionManager.startDeviceMotionUpdates(to: queue) { [weak self] motion, _ in
+        motionManager.startDeviceMotionUpdates(to: queue) { [weak self] motion, error in
+            if let error {
+                Task { @MainActor [weak self] in
+                    self?.ultimoErro = error.localizedDescription
+                }
+                return
+            }
             guard let motion else { return }
             let amostra = MotionSample(
                 timestamp: motion.timestamp,
@@ -53,6 +71,10 @@ final class MotionRepetitionService {
             )
             Task { @MainActor [weak self] in
                 guard let self, self.ativo else { return }
+                self.amostrasRecebidas += 1
+                self.ultimoAccel = amostra.accelerationMagnitude
+                self.ultimoGyro = amostra.rotationMagnitude
+                self.ultimoSinal = amostra.combinedMotionSignal
                 if self.detector.processar(amostra) {
                     self.repeticoesDetectadas = self.detector.contagemAtual
                     self.onRepeticaoDetectada?(self.repeticoesDetectadas)

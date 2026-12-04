@@ -57,6 +57,9 @@ struct ActiveSessionWatchView: View {
 
                 controlesSessaoView
                     .tag(2)
+
+                debugSensoresView
+                    .tag(3)
             }
             .tabViewStyle(.page)
             .onAppear {
@@ -324,6 +327,49 @@ struct ActiveSessionWatchView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(.red)
+        }
+    }
+
+    // MARK: - Aba 3: Debug Sensores ao Vivo
+
+    private var debugSensoresView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("DEBUG SENSORES")
+                    .font(.caption2.bold())
+                    .foregroundStyle(.orange)
+
+                Group {
+                    Text("Disponível: \(motionService.sensorDisponivel ? "SIM" : "NÃO")")
+                    Text("Ativo: \(motionService.ativo ? "SIM" : "NÃO")")
+                    Text("Amostras: \(motionService.amostrasRecebidas)")
+                    Text(String(format: "Accel: %.2f G", motionService.ultimoAccel))
+                    Text(String(format: "Gyro: %.2f rad/s", motionService.ultimoGyro))
+                    Text(String(format: "Sinal: %.2f", motionService.ultimoSinal))
+                        .foregroundStyle(motionService.ultimoSinal >= 0.16 ? .green : .primary)
+                    Text("Reps det.: \(motionService.repeticoesDetectadas)")
+                        .bold()
+                }
+                .font(.system(size: 12, design: .monospaced))
+
+                if let erro = motionService.ultimoErro {
+                    Text("Erro: \(erro)")
+                        .font(.caption2)
+                        .foregroundStyle(.red)
+                }
+
+                Button(motionService.ativo ? "Pausar Sensor" : "Ligar Sensor") {
+                    if motionService.ativo {
+                        motionService.pausar()
+                    } else {
+                        motionService.iniciar(resetarContagem: false)
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(motionService.ativo ? .orange : .green)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 4)
         }
     }
 
