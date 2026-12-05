@@ -4,7 +4,7 @@ import Observation
 import LiveGymCore
 
 /// Serviço de sensores CoreMotion (50 Hz) para Detecção de Repetições em tempo real no watchOS.
-/// Fica ativo apenas durante uma Série em execução e desliga automaticamente em pausas/descanso.
+/// Usa `OperationQueue.main` com `.xArbitraryZVertical` e fallback para acelerômetro puro.
 @MainActor
 @Observable
 final class MotionRepetitionService {
@@ -20,13 +20,6 @@ final class MotionRepetitionService {
     var ultimoErro: String?
 
     private let motionManager = CMMotionManager()
-    private let queue: OperationQueue = {
-        let q = OperationQueue()
-        q.name = "com.marcelowis.LiveGym.motion"
-        q.maxConcurrentOperationCount = 1
-        return q
-    }()
-
     private var detector: any RepetitionDetector
     var onRepeticaoDetectada: ((Int) -> Void)?
 
@@ -40,52 +33,81 @@ final class MotionRepetitionService {
             repeticoesDetectadas = 0
             amostrasRecebidas = 0
         }
-        sensorDisponivel = motionManager.isDeviceMotionAvailable
+
+        let temDeviceMotion = motionManager.isDeviceMotionAvailable
+        let temAccel = motionManager.isAccelerometerAvailable
+        sensorDisponivel = temDeviceMotion || temAccel
+
         guard sensorDisponivel else {
             ativo = false
-            ultimoErro = "isDeviceMotionAvailable = false"
+            ultimoErro = "Sensores indisponíveis (simulador?)"
             return
         }
         guard !ativo else { return }
 
         ultimoErro = nil
-        motionManager.deviceMotionUpdateInterval = 1.0 / 50.0 // 50 Hz
         ativo = true
 
-        motionManager.startDeviceMotionUpdates(to: queue) { [weak self] motion, error in
-            if let error {
-                Task { @MainActor [weak self] in
-                    self?.ultimoErro = error.localizedDescription
-                }
-                return
-            }
-            guard let motion else { return }
-            let amostra = MotionSample(
-                timestamp: motion.timestamp,
-                userAccelerationX: motion.userAcceleration.x,
-                userAccelerationY: motion.userAcceleration.y,
-                userAccelerationZ: motion.userAcceleration.z,
-                rotationRateX: motion.rotationRate.x,
-                rotationRateY: motion.rotationRate.y,
-                rotationRateZ: motion.rotationRate.z
-            )
-            Task { @MainActor [weak self] in
+        if temDeviceMotion {
+            motionManager.deviceMotionUpdateInterval = 1.0 / 50.0
+            motionManager.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: .main) { [weak self] motion, error in
                 guard let self, self.ativo else { return }
-                self.amostrasRecebidas += 1
-                self.ultimoAccel = amostra.accelerationMagnitude
-                self.ultimoGyro = amostra.rotationMagnitude
-                self.ultimoSinal = amostra.combinedMotionSignal
-                if self.detector.processar(amostra) {
-                    self.repeticoesDetectadas = self.detector.contagemAtual
-                    self.onRepeticaoDetectada?(self.repeticoesDetectadas)
+                if let error {
+                    self.ultimoErro = error.localizedDescription
+                    return
                 }
+                guard let motion else { return }
+                let amostra = MotionSample(
+                    timestamp: motion.timestamp,
+                    userAccelerationX: motion.userAcceleration.x,
+                    userAccelerationY: motion.userAcceleration.y,
+                    userAccelerationZ: motion.userAcceleration.z,
+                    rotationRateX: motion.rotationRate.x,
+                    rotationRateY: motion.rotationRate.y,
+                    rotationRateZ: motion.rotationRate.z
+                )
+                self.processarAmostra(amostra)
             }
+        } else {
+            motionManager.accelerometerUpdateInterval = 1.0 / 50.0
+            motionManager.startAccelerometerUpdates(to: .main) { [weak self] data, error in
+                guard let self, self.ativo else { return }
+                if let error {
+                    self.ultimoErro = error.localizedDescription
+                    return
+                }
+                guard let data else { return }
+                // Remove ~1G da gravidade aproximada na magnitude
+                let magBruta = (data.acceleration.x * data.acceleration.x
+                                + data.acceleration.y * data.acceleration.y
+                                + data.acceleration.z * data.acceleration.z).squareRoot()
+                let deltaG = abs(magBruta - 1.0)
+                let amostra = MotionSample(
+                    timestamp: data.timestamp,
+                    userAccelerationX: deltaG,
+                    userAccelerationY: 0,
+                    userAccelerationZ: 0
+                )
+                self.processarAmostra(amostra)
+            }
+        }
+    }
+
+    private func processarAmostra(_ amostra: MotionSample) {
+        amostrasRecebidas += 1
+        ultimoAccel = amostra.accelerationMagnitude
+        ultimoGyro = amostra.rotationMagnitude
+        ultimoSinal = amostra.combinedMotionSignal
+        if detector.processar(amostra) {
+            repeticoesDetectadas = detector.contagemAtual
+            onRepeticaoDetectada?(repeticoesDetectadas)
         }
     }
 
     func pausar() {
         guard ativo else { return }
         motionManager.stopDeviceMotionUpdates()
+        motionManager.stopAccelerometerUpdates()
         ativo = false
     }
 
