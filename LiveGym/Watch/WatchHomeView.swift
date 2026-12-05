@@ -90,6 +90,15 @@ struct WatchHomeView: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
+
+                        NavigationLink {
+                            SensorDebugWatchView()
+                        } label: {
+                            Label("Debug Sensores", systemImage: "waveform.path.ecg")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.orange)
                     }
                     .padding(.horizontal, 4)
                 }
@@ -110,6 +119,67 @@ struct WatchHomeView: View {
         sessaoAtiva = nova
         Task {
             await workoutManager.iniciarSessaoHealthKit()
+        }
+    }
+}
+
+struct SensorDebugWatchView: View {
+    @Environment(WorkoutSessionManager.self) private var workoutManager
+    @State private var motionService = MotionRepetitionService()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Group {
+                    Text("Disponível: \(motionService.sensorDisponivel ? "SIM" : "NÃO")")
+                    Text("Ativo: \(motionService.ativo ? "SIM" : "NÃO")")
+                    Text("Amostras: \(motionService.amostrasRecebidas)")
+                    Text(String(format: "Accel: %.2f G", motionService.ultimoAccel))
+                    Text(String(format: "Gyro: %.2f rad/s", motionService.ultimoGyro))
+                    Text(String(format: "Sinal: %.2f", motionService.ultimoSinal))
+                        .foregroundStyle(motionService.ultimoSinal >= 0.16 ? .green : .primary)
+                    Text("Reps: \(motionService.repeticoesDetectadas)")
+                        .font(.title3.bold())
+                        .foregroundStyle(.green)
+                }
+                .font(.system(size: 12, design: .monospaced))
+
+                if let erro = motionService.ultimoErro {
+                    Text("Erro: \(erro)")
+                        .font(.caption2)
+                        .foregroundStyle(.red)
+                }
+
+                HStack(spacing: 6) {
+                    Button(motionService.ativo ? "Pausar" : "Ligar") {
+                        if motionService.ativo {
+                            motionService.pausar()
+                        } else {
+                            motionService.iniciar(resetarContagem: false)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(motionService.ativo ? .orange : .green)
+
+                    Button("Zerar") {
+                        motionService.pararEResetar()
+                        motionService.iniciar(resetarContagem: true)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 4)
+        }
+        .navigationTitle("Sensores")
+        .onAppear {
+            motionService.onRepeticaoDetectada = { _ in
+                workoutManager.tocarHaptico(.click)
+            }
+            motionService.iniciar(resetarContagem: true)
+        }
+        .onDisappear {
+            motionService.pararEResetar()
         }
     }
 }
